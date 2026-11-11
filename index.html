@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Work Fit Academia em Tenente Ananias - RN. Musculação, natação, hidroginástica, step e jump."
+    />
+    <meta name="theme-color" content="#070D1E" />
+    <title>Work Fit Academia | Tenente Ananias - RN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              workbg: '#070D1E',
+              workpanel: '#111C38',
+              workneon: '#00FF66',
+              workwhite: '#FFFFFF',
+              workmuted: '#94A3B8',
+              worksoft: '#CBD5E1',
+              workdark: '#0A1229'
+            },
+            boxShadow: {
+              neon: '0 0 25px rgba(0,255,102,0.28)',
+              panel: '0 22px 50px rgba(2, 6, 23, 0.35)'
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background: #070D1E;
+      }
+
+      .hero-bg {
+        background:
+          linear-gradient(120deg, rgba(7,13,30,0.9), rgba(7,13,30,0.75)),
+          url('docs/image-2.png') center/cover no-repeat,
+          radial-gradient(circle at top left, rgba(0,255,102,0.12), transparent 22%),
+          radial-gradient(circle at top right, rgba(0,255,102,0.08), transparent 20%),
+          linear-gradient(135deg, #070D1E 0%, #0c1630 48%, #101d3d 100%);
+      }
+
+      .pattern-grid {
+        background-image:
+          linear-gradient(rgba(148,163,184,0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(148,163,184,0.06) 1px, transparent 1px);
+        background-size: 32px 32px;
+      }
+
+      .card-glow:hover {
+        box-shadow: 0 0 0 1px rgba(0,255,102,0.45), 0 20px 40px rgba(0,255,102,0.05);
+      }
+
+      .app-mockup {
+        background: linear-gradient(180deg, rgba(17,28,56,0.95), rgba(9,20,38,0.98));
+      }
+    </style>
+  </head>
+  <body class="bg-workbg text-white antialiased">
+    <div x-data="{ menuOpen: false, faqOpen: 0 }">
+      <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-workbg/80 backdrop-blur-xl">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8" aria-label="Navegação principal">
+          <a href="#home" class="flex items-center gap-3" aria-label="Work Fit Academia">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-workneon text-lg font-black text-workbg shadow-neon">WF</div>
+            <div class="leading-none">
+              <div class="text-2xl font-black tracking-tight text-white">WORK <span class="text-workneon">FIT</span></div>
+              <div class="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-300">Academia</div>
+            </div>
+          </a>
+
+          <div class="hidden items-center gap-8 lg:flex">
+            <a href="#home" class="text-sm font-semibold text-white transition hover:text-workneon">Home</a>
+            <a href="#modalidades" class="text-sm font-semibold text-white transition hover:text-workneon">Modalidades</a>
+            <a href="#sobre" class="text-sm font-semibold text-white transition hover:text-workneon">Sobre</a>
+            <a href="#unidade" class="text-sm font-semibold text-white transition hover:text-workneon">Unidade RN</a>
+            <a href="#app" class="text-sm font-semibold text-white transition hover:text-workneon">App</a>
+            <a href="#planos" class="text-sm font-semibold text-white transition hover:text-workneon">Planos</a>
+            <a href="#faq" class="text-sm font-semibold text-white transition hover:text-workneon">FAQ</a>
+            <a href="#contato" class="text-sm font-semibold text-white transition hover:text-workneon">Contato</a>
+          </div>
+
+          <div class="hidden lg:block">
+            <a href="https://wa.me/5584998426025" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl bg-workneon px-5 py-3 text-sm font-black text-workbg transition hover:scale-[1.02] hover:shadow-neon">Matricule-se Já</a>
+          </div>
+
+          <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-white/5 lg:hidden" @click="menuOpen = !menuOpen" aria-label="Abrir menu" aria-expanded="menuOpen">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </nav>
+
+        <div x-show="menuOpen" x-transition class="border-t border-white/10 bg-workbg/95 lg:hidden">
+          <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-sm font-medium">
+            <a href="#home" @click="menuOpen = false" class="rounded-lg px-3 py-2 text-white hover:bg-white/5">Home</a>
+            <a href="#modalidades" @click="menuOpen = false" class="rounded-lg px-3 py-2 text-white hover:bg-white/5">Modalidades</a>
+            <a href="#sobre" @click="menuOpen = false" class="rounded-lg px-3 py-2 text-white hover:bg-white/5">Sobre</a>
+            <a href="#unidade" @click="menuOpen = false" class="rounded-lg px-3 py-2 text-white hover:bg-white/5">Unidade RN</a>
+            <a href="#app" @click="menuOpen = false" class="rounded-lg px-3 py-2 text-white hover:bg-white/5">App</a>
+            <a href="#planos" @click="menuOpen = false" class="rounded-lg px-3 py-2 text-white hover:bg-white/5">Planos</a>
+            <a href="#faq" @click="menuOpen = false" class="rounded-lg px-3 py-2 text-white hover:bg-white/5">FAQ</a>
+            <a href="#contato" @click="menuOpen = false" class="rounded-lg px-3 py-2 text-white hover:bg-white/5">Contato</a>
+            <a href="https://wa.me/5584998426025" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center justify-center rounded-xl bg-workneon px-4 py-3 font-black text-workbg">Matricule-se Já</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="home">
+        <section class="hero-bg relative overflow-hidden">
+          <div class="pattern-grid absolute inset-0 opacity-30"></div>
+          <div class="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+            <div class="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+              <div>
+                <h1 class="max-w-3xl text-4xl font-black leading-[0.95] tracking-[-0.06em] text-white sm:text-5xl lg:text-[5rem]">TRANSFORME SEU CORPO E SUA SAÚDE NA WORK FIT</h1>
+                <p class="mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">Musculação, natação infantil e adulta, hidroginástica, aulas dinâmicas de step e jump e suporte via aplicativo para você evoluir com mais força, resistência e bem-estar.</p>
+                <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+                  <a href="#planos" class="inline-flex items-center justify-center rounded-xl bg-workneon px-7 py-4 text-base font-black text-workbg transition hover:scale-[1.02] hover:shadow-neon">Escolher meu Plano</a>
+                  <a href="https://wa.me/5584998426025" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-white/25 bg-transparent px-7 py-4 text-base font-bold text-white transition hover:border-workneon hover:text-workneon">Falar no WhatsApp</a>
+                </div>
+              </div>
+
+              <div class="relative flex justify-center lg:justify-end">
+                <div class="relative w-full max-w-md rounded-[2rem] border border-white/10 bg-[#0E1D3A]/80 p-6 shadow-panel">
+                  <div class="absolute -right-5 top-6 h-8 w-8 rounded-full bg-workneon shadow-neon"></div>
+                  <div class="absolute inset-4 rounded-[1.5rem] border border-white/10"></div>
+                  <div class="relative z-10">
+                    <div class="mb-10 flex items-center justify-between">
+                      <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-white/80">Seu próximo passo</span>
+                      <span class="h-4 w-4 rounded-full bg-workneon shadow-neon"></span>
+                    </div>
+                    <div class="space-y-5">
+                      <p class="text-3xl font-black leading-tight tracking-[-0.05em] text-white sm:text-4xl">Mais movimento.<br />Mais saúde.</p>
+                      <div class="h-1 w-16 rounded-full bg-workneon"></div>
+                      <p class="pt-2 text-lg font-medium text-slate-200">Work Fit • Tenente Ananias</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="border-y border-white/10 bg-workpanel">
+          <div class="mx-auto grid max-w-7xl gap-6 px-4 py-6 text-center sm:grid-cols-2 lg:grid-cols-4 lg:gap-8 lg:px-8">
+            <div>
+              <p class="text-2xl font-black text-workneon">+ Unidade</p>
+              <p class="mt-2 text-sm text-slate-300">Tenente Ananias - RN</p>
+            </div>
+            <div>
+              <p class="text-2xl font-black text-workneon">6+</p>
+              <p class="mt-2 text-sm text-slate-300">Modalidades terrestres e aquáticas</p>
+            </div>
+            <div>
+              <p class="text-2xl font-black text-workneon">2 turnos</p>
+              <p class="mt-2 text-sm text-slate-300">Horário flexível de segunda a sexta</p>
+            </div>
+            <div>
+              <p class="text-2xl font-black text-workneon">Certificado</p>
+              <p class="mt-2 text-sm text-slate-300">Profissionais especializados</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="modalidades" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <div class="mb-12 max-w-2xl">
+            <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-workneon">Nossas modalidades</p>
+            <h2 class="text-3xl font-black tracking-[-0.05em] text-white sm:text-4xl">Nossas Modalidades</h2>
+          </div>
+
+          <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            <article class="card-glow rounded-3xl border border-white/10 bg-workpanel p-6 transition duration-300">
+              <div class="mb-6 inline-flex rounded-full bg-workneon/12 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-workneon">Força</div>
+              <h3 class="mb-3 text-2xl font-black text-white">Musculação</h3>
+              <p class="text-base leading-7 text-slate-300">Treinamento de força e resistência para quem quer melhorar o condicionamento e o corpo.</p>
+              <a href="#planos" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-workneon">Saiba mais <span aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="card-glow rounded-3xl border border-white/10 bg-workpanel p-6 transition duration-300">
+              <div class="mb-6 inline-flex rounded-full bg-workneon/12 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-workneon">Água</div>
+              <h3 class="mb-3 text-2xl font-black text-white">Natação Infantil &amp; Adulto</h3>
+              <p class="text-base leading-7 text-slate-300">Aprendizado e aperfeiçoamento aquático com segurança e conforto para todas as idades.</p>
+              <a href="#planos" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-workneon">Saiba mais <span aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="card-glow rounded-3xl border border-white/10 bg-workpanel p-6 transition duration-300">
+              <div class="mb-6 inline-flex rounded-full bg-workneon/12 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-workneon">Baixo impacto</div>
+              <h3 class="mb-3 text-2xl font-black text-white">Hidroginástica</h3>
+              <p class="text-base leading-7 text-slate-300">Exercício de baixo impacto com fortalecimento, mobilidade e bem-estar para o dia a dia.</p>
+              <a href="#planos" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-workneon">Saiba mais <span aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="card-glow rounded-3xl border border-white/10 bg-workpanel p-6 transition duration-300">
+              <div class="mb-6 inline-flex rounded-full bg-workneon/12 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-workneon">Grupo</div>
+              <h3 class="mb-3 text-2xl font-black text-white">Step &amp; Jump</h3>
+              <p class="text-base leading-7 text-slate-300">Aulas dinâmicas em grupo para manter o corpo em movimento com energia e ritmo.</p>
+              <a href="#planos" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-workneon">Saiba mais <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </section>
+
+        <section id="sobre" class="bg-workdark py-20">
+          <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+            <div class="app-mockup rounded-[2rem] border border-white/10 p-8 shadow-panel">
+              <div class="mb-4 flex items-center gap-3">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-workneon text-lg font-black text-workbg">WF</div>
+                <div>
+                  <p class="text-2xl font-black text-white">WORK FIT</p>
+                  <p class="text-[10px] uppercase tracking-[0.28em] text-slate-300">ACADEMIA</p>
+                </div>
+              </div>
+              <div class="mt-10 h-px bg-white/10"></div>
+              <p class="mt-8 text-3xl font-black tracking-[-0.05em] text-white sm:text-4xl">Mais do que um lugar para treinar: um espaço para evoluir.</p>
+            </div>
+
+            <div class="flex flex-col justify-center">
+              <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-workneon">Sobre</p>
+              <h2 class="text-3xl font-black tracking-[-0.05em] text-white sm:text-4xl">Uma academia completa para você e sua família</h2>
+              <p class="mt-6 text-base leading-8 text-slate-300">A Work Fit Academia é um ambiente acolhedor, motivador e bem estruturado em Tenente Ananias - RN, pensado para quem deseja cuidar do corpo, melhorar a saúde e manter um estilo de vida ativo. Com opções de musculação, aquáticas e aulas em grupo, a unidade oferece um espaço completo para alcançar resultados reais.</p>
+              <div class="mt-8 grid gap-4 sm:grid-cols-3">
+                <div class="rounded-2xl border border-white/10 bg-[#111C38] p-4">
+                  <p class="text-2xl font-black text-workneon">+ 6</p>
+                  <p class="mt-1 text-sm text-slate-300">Modalidades</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-[#111C38] p-4">
+                  <p class="text-2xl font-black text-workneon">2x</p>
+                  <p class="mt-1 text-sm text-slate-300">Turnos</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-[#111C38] p-4">
+                  <p class="text-2xl font-black text-workneon">100%</p>
+                  <p class="mt-1 text-sm text-slate-300">Foco em saúde</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="app" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <div class="mb-12 max-w-2xl">
+            <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-workneon">App</p>
+            <h2 class="text-3xl font-black tracking-[-0.05em] text-white sm:text-4xl">Acompanhe seu treino na palma da mão</h2>
+          </div>
+
+          <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div class="flex justify-center">
+              <img
+                src="docs/image-1.png"
+                alt="App Work Fit"
+                class="w-full max-w-[340px] rounded-[2.5rem] border-[6px] border-[#0b1220] object-cover shadow-panel"
+              />
+            </div>
+
+            <div>
+              <ul class="space-y-5">
+                <li class="flex gap-4 rounded-2xl border border-white/10 bg-[#111C38] p-4">
+                  <div class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-workneon text-lg font-black text-workbg">✓</div>
+                  <div>
+                    <h3 class="text-xl font-bold text-white">Ficha de treino personalizada</h3>
+                    <p class="mt-1 text-slate-300">Treinos de musculação na palma da mão com orientação prática e organizada.</p>
+                  </div>
+                </li>
+                <li class="flex gap-4 rounded-2xl border border-white/10 bg-[#111C38] p-4">
+                  <div class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-workneon text-lg font-black text-workbg">✓</div>
+                  <div>
+                    <h3 class="text-xl font-bold text-white">Acompanhamento da evolução</h3>
+                    <p class="mt-1 text-slate-300">Monitore sua rotina, progresso e desempenho semanalmente com mais clareza.</p>
+                  </div>
+                </li>
+                <li class="flex gap-4 rounded-2xl border border-white/10 bg-[#111C38] p-4">
+                  <div class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-workneon text-lg font-black text-workbg">✓</div>
+                  <div>
+                    <h3 class="text-xl font-bold text-white">Dicas e orientações</h3>
+                    <p class="mt-1 text-slate-300">Receba orientações de treino, cuidados e informações para evoluir com segurança.</p>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href="https://www.apple.com/br/app-store/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-white transition hover:border-workneon hover:text-workneon">App Store</a>
+                <a href="https://play.google.com/store/apps/details?id=com.sistemasca.scafit&hl=pt_BR" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-white transition hover:border-workneon hover:text-workneon">Google Play</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="planos" class="bg-[#0A1229] py-20">
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 max-w-2xl">
+              <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-workneon">Planos</p>
+              <h2 class="text-3xl font-black tracking-[-0.05em] text-white sm:text-4xl">Planos &amp; Preços</h2>
+            </div>
+
+            <div class="grid gap-6 lg:grid-cols-2">
+              <article class="rounded-[2rem] border border-white/10 bg-[#111C38] p-8 shadow-panel">
+                <p class="text-xs font-bold uppercase tracking-[0.22em] text-workneon">Plano Smart</p>
+                <h3 class="mt-4 text-3xl font-black text-white">Musculação + Aulas Terrestres</h3>
+                <p class="mt-6 text-slate-300">Ideal para quem busca praticidade, força e uma rotina completa em Tenente Ananias.</p>
+                <ul class="mt-8 space-y-4 text-slate-200">
+                  <li class="flex gap-3"><span class="text-workneon">✓</span> Musculação</li>
+                  <li class="flex gap-3"><span class="text-workneon">✓</span> Aulas terrestres em grupo</li>
+                  <li class="flex gap-3"><span class="text-workneon">✓</span> Ambiente acolhedor e motivador</li>
+                </ul>
+                <a href="https://wa.me/5584998426025" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-workneon px-5 py-4 text-base font-black text-workbg hover:shadow-neon">Falar no WhatsApp</a>
+              </article>
+
+              <article class="rounded-[2rem] border border-workneon/80 bg-[#0E1C39] p-8 shadow-neon">
+                <div class="mb-4 inline-flex rounded-full border border-workneon/40 bg-workneon/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-workneon">Mais completo</div>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-300">Plano Work Fit VIP</p>
+                <h3 class="mt-4 text-3xl font-black text-white">Acesso Total</h3>
+                <p class="mt-6 text-slate-300">Acesso total à musculação, natação infantil e adulta, hidroginástica, step e jump, além do app premium.</p>
+                <ul class="mt-8 space-y-4 text-slate-200">
+                  <li class="flex gap-3"><span class="text-workneon">✓</span> Musculação completa</li>
+                  <li class="flex gap-3"><span class="text-workneon">✓</span> Natação infantil e adulto</li>
+                  <li class="flex gap-3"><span class="text-workneon">✓</span> Hidroginástica + Step e Jump</li>
+                  <li class="flex gap-3"><span class="text-workneon">✓</span> App Premium liberado</li>
+                  <li class="flex gap-3"><span class="text-workneon">✓</span> Avaliação física periódica</li>
+                </ul>
+                <a href="https://wa.me/5584998426025" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-workneon px-5 py-4 text-base font-black text-workbg hover:shadow-neon">Garantir minha vaga</a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="unidade" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <div class="rounded-[2rem] border border-white/10 bg-[#111C38] p-8 shadow-panel lg:p-10">
+            <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+              <div>
+                <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-workneon">Unidade RN</p>
+                <h2 class="text-3xl font-black tracking-[-0.05em] text-white sm:text-4xl">Work Fit Academia – Tenente Ananias/RN</h2>
+                <div class="mt-8 space-y-6 text-base text-slate-200">
+                  <div>
+                    <p class="text-sm uppercase tracking-[0.2em] text-slate-400">Endereço</p>
+                    <p class="mt-2 text-xl font-bold text-white">Rua Antônio Fortunato dos Santos, Tenente Ananias - RN</p>
+                    <p class="mt-1 text-slate-300">CEP 59955-000</p>
+                  </div>
+                  <div>
+                    <p class="text-sm uppercase tracking-[0.2em] text-slate-400">Contato</p>
+                    <p class="mt-2 text-xl font-bold text-white">(84) 99842-6025</p>
+                    <p class="mt-1 text-slate-300">WhatsApp oficial da unidade</p>
+                  </div>
+                  <div>
+                    <p class="text-sm uppercase tracking-[0.2em] text-slate-400">Horário</p>
+                    <p class="mt-2 text-xl font-bold text-white">Seg a Sex: 05:30 às 10:00 | 11:00 às 21:00</p>
+                    <p class="mt-1 text-slate-300">Sábados: 08:00 às 11:00</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-center">
+                <a href="https://www.google.com/maps/search/?api=1&query=Rua%20Ant%C3%B4nio%20Fortunato%20dos%20Santos%2C%20Tenente%20Ananias%20-%20RN" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-2xl bg-workneon px-5 py-4 text-base font-black text-workbg transition hover:shadow-neon">Ver Rotas / Abrir no Google Maps</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="faq" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <div class="mb-12 max-w-2xl">
+            <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-workneon">FAQ</p>
+            <h2 class="text-3xl font-black tracking-[-0.05em] text-white sm:text-4xl">Perguntas Frequentes</h2>
+          </div>
+
+          <div class="space-y-4">
+            <div class="rounded-2xl border border-white/10 bg-[#111C38]">
+              <button @click="faqOpen = faqOpen === 1 ? 0 : 1" class="flex w-full items-center justify-between gap-4 p-5 text-left">
+                <span class="text-lg font-bold text-white">Quais os horários da unidade de Tenente Ananias?</span>
+                <span class="text-2xl text-workneon" x-text="faqOpen === 1 ? '−' : '+'"></span>
+              </button>
+              <div x-show="faqOpen === 1" x-transition class="px-5 pb-5 text-slate-300">Segunda a sexta-feira: 05:30 às 10:00 e 11:00 às 21:00. Sábados: 08:00 às 11:00.</div>
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-[#111C38]">
+              <button @click="faqOpen = faqOpen === 2 ? 0 : 2" class="flex w-full items-center justify-between gap-4 p-5 text-left">
+                <span class="text-lg font-bold text-white">A academia oferece natação para crianças e adultos?</span>
+                <span class="text-2xl text-workneon" x-text="faqOpen === 2 ? '−' : '+'"></span>
+              </button>
+              <div x-show="faqOpen === 2" x-transition class="px-5 pb-5 text-slate-300">Sim. A Work Fit oferece natação infantil e natação adulto para quem busca bem-estar, aprendizado e saúde aquática.</div>
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-[#111C38]">
+              <button @click="faqOpen = faqOpen === 3 ? 0 : 3" class="flex w-full items-center justify-between gap-4 p-5 text-left">
+                <span class="text-lg font-bold text-white">Como faço minha matrícula pelo WhatsApp?</span>
+                <span class="text-2xl text-workneon" x-text="faqOpen === 3 ? '−' : '+'"></span>
+              </button>
+              <div x-show="faqOpen === 3" x-transition class="px-5 pb-5 text-slate-300">Basta enviar uma mensagem no WhatsApp para (84) 99842-6025 e solicitar informações sobre matrícula, planos e disponibilidade.</div>
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-[#111C38]">
+              <button @click="faqOpen = faqOpen === 4 ? 0 : 4" class="flex w-full items-center justify-between gap-4 p-5 text-left">
+                <span class="text-lg font-bold text-white">Quais são as modalidades inclusas nos planos?</span>
+                <span class="text-2xl text-workneon" x-text="faqOpen === 4 ? '−' : '+'"></span>
+              </button>
+              <div x-show="faqOpen === 4" x-transition class="px-5 pb-5 text-slate-300">Os planos incluem musculação, natação infantil e adulto, hidroginástica, step e jump, além de acesso ao app e outras vantagens conforme o plano escolhido.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+          <div class="rounded-[2rem] bg-workneon p-8 text-workbg shadow-neon sm:p-10 lg:p-12">
+            <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <p class="text-xs font-black uppercase tracking-[0.2em]">Pronto para começar?</p>
+                <h2 class="mt-3 max-w-2xl text-3xl font-black tracking-[-0.05em] sm:text-5xl">PRONTO PARA FAZER PARTE DA FAMÍLIA WORK FIT?</h2>
+              </div>
+              <a href="https://wa.me/5584998426025" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl bg-workbg px-7 py-4 text-base font-black text-white transition hover:scale-[1.02]">Garantir Minha Vaga Agora</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="contato" class="border-t border-white/10 bg-workbg">
+        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <div class="grid gap-8 lg:grid-cols-[1.2fr_0.9fr_0.9fr_1.2fr] lg:items-start">
+            <div>
+              <div class="flex items-center gap-3">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-workneon text-lg font-black text-workbg">WF</div>
+                <div>
+                  <p class="text-2xl font-black text-white">WORK <span class="text-workneon">FIT</span></p>
+                  <p class="text-[10px] uppercase tracking-[0.2em] text-slate-300">Academia</p>
+                </div>
+              </div>
+              <div class="mt-6 space-y-3 text-sm text-slate-300">
+                <p><a href="https://www.instagram.com/academiaworkfit_" target="_blank" rel="noopener noreferrer" class="hover:text-workneon">@academiaworkfit_</a></p>
+                <p><a href="https://www.facebook.com/workfitoficial/?locale=pt_BR" target="_blank" rel="noopener noreferrer" class="hover:text-workneon">Facebook</a></p>
+                <p><a href="https://wa.me/5584998426025" target="_blank" rel="noopener noreferrer" class="hover:text-workneon">(84) 99842-6025</a></p>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-lg font-black uppercase tracking-[0.18em] text-white">Modalidades</h3>
+              <ul class="mt-5 space-y-3 text-sm text-slate-300">
+                <li>Musculação</li>
+                <li>Natação</li>
+                <li>Hidroginástica</li>
+                <li>Step</li>
+                <li>Jump</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-lg font-black uppercase tracking-[0.18em] text-white">Institucional</h3>
+              <ul class="mt-5 space-y-3 text-sm text-slate-300">
+                <li>Sobre nós</li>
+                <li>Regimento da Academia</li>
+                <li><a href="#faq" class="hover:text-workneon">FAQ</a></li>
+                <li><a href="#contato" class="hover:text-workneon">Contato</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-lg font-black uppercase tracking-[0.18em] text-white">Endereço</h3>
+              <div class="mt-5 space-y-3 text-sm text-slate-300">
+                <p>Rua Antônio Fortunato dos Santos, Tenente Ananias - RN</p>
+                <p>CEP 59955-000</p>
+                <p>(84) 99842-6025</p>
+                <p>Seg a Sex: 05:30 às 10:00 e 11:00 às 21:00</p>
+                <p>Sábados: 08:00 às 11:00</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12 border-t border-white/10 pt-8 text-sm text-slate-400">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p>Copyright © Work Fit Academia - Tenente Ananias/RN.</p>
+              <div class="flex gap-6">
+                <a href="#" class="hover:text-workneon">Termos</a>
+                <a href="#" class="hover:text-workneon">Privacidade</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+  </body>
+</html>
